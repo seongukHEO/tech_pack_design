@@ -1,1 +1,105 @@
-<div></div>
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <link rel="icon" href="favicon.png" type="image/png" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Weavo Profile</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+      /* 전체 페이지 스크롤 가능하게 설정 */
+      body {
+        overflow-y: auto;
+      }
+    </style>
+  </head>
+  <body class="bg-gray-100 min-h-screen flex justify-center items-center">
+    <div
+      class="w-full max-w-sm bg-white shadow-md rounded-lg p-6 flex flex-col"
+    >
+      <div
+        class="fixed top-0 left-0 w-full text-white h-12 flex justify-center items-center z-50"
+        style="background-color: #000000"
+      >
+        <h1 class="text-lg font-bold">원단 정보는 Weavo</h1>
+      </div>
+
+      <div style="height: 50px"></div>
+      <!-- 프로필 섹션 -->
+      <div class="flex items-center space-x-4">
+        <img
+          src="https://placehold.co/60"
+          alt="Profile"
+          class="w-16 h-16 rounded-full profile-image"
+        />
+        <div>
+          <h2 class="text-lg font-semibold profile-name">Loading...</h2>
+          <h2 class="company-location">Loading...</h2>
+        </div>
+      </div>
+      <div class="mt-4 text-gray-700 text-sm profile-description">
+        <p>Loading...</p>
+      </div>
+      <div style="height: 30px"></div>
+      <div class="mt-2">
+        <!-- a 태그 전용 div -->
+        <a
+          class="company-link"
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+          style="
+            color: blue;
+            text-decoration: none;
+            font-size: 12px;
+            display: block;
+          "
+        >
+          링크가 없습니다
+        </a>
+      </div>
+      <div style="height: 10px"></div>
+
+      <!-- 업체 정보 편집 버튼 -->
+      <button
+        id="call-button"
+        class="w-full mt-4 bg-gray-200 text-gray-800 py-2 rounded-lg text-sm font-semibold"
+        disabled
+      >
+        업체 전화하기
+      </button>
+      <div style="height: 30px"></div>
+
+      <!-- 메뉴 리스트 (GridView) -->
+      <div
+        class="mt-6 grid grid-cols-2 gap-4 text-center overflow-auto"
+        id="menu-list"
+      >
+        <!-- Firestore에서 데이터를 가져와 동적으로 추가 -->
+      </div>
+      <div
+        id="app-banner"
+        class="fixed bottom-0 left-1/2 -translate-x-1/2 transform w-full max-w-sm bg-black text-white px-4 py-3 flex items-center justify-between z-50 rounded-t-lg"
+      >
+        <div>
+          <p class="font-semibold text-sm">Weavo 앱에서 더 편하게 보기</p>
+          <p class="text-xs opacity-80 mt-0.5">
+            사진으로 원단 찾기 · 스와치 요청 가능
+          </p>
+        </div>
+        <a
+          href="https://litt.ly/weavo_official"
+          class="bg-white text-black font-semibold px-3 py-1 rounded-lg text-sm"
+        >
+          설치
+        </a>
+      </div>
+    </div>
+
+    <!-- Firebase 및 scripts.js 로드 -->
+    <script type="module" src="scripts.js"></script>
+  </body>
+</html>
